@@ -1,16 +1,21 @@
-# React + Vite
+# Redline
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page engineering portfolio built with React, Vite, Motion and Lucide. Tested with Node 24.
 
-Currently, two official plugins are available:
+From the repository root:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+cd my-react-app
+npm ci
+npm run dev
+```
 
-## React Compiler
+Run `npm run lint` and `npm run build` in that directory. Use `npm run preview` to serve the production files from `dist/`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Customize before publishing
 
-## Expanding the ESLint configuration
+Edit `src/data.js` to replace the sample identity, bio, education, interests and project concepts. Set email to a plain email address and github and linkedin to full profile URLs. Add the résumé PDF to public and set resume to its site path, for example /resume.pdf. Empty destinations stay hidden.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Each project can include github, demo and result fields. Add only verified outcomes. The visual options are workflow, checks, bars and forecast. Update the concept labels in Work.jsx when replacing examples with completed work.
+
+Dashboard.jsx contains illustrative metrics. Global tokens and hero styles live in index.css. Dashboard, project and responsive rules live in App.css.
