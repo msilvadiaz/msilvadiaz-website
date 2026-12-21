@@ -1,122 +1,205 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState, useRef, useEffect } from 'react'
+import {
+  motion,
+  MotionConfig,
+  useScroll,
+  useTransform,
+  useMotionValueEvent,
+  useReducedMotion,
+} from 'motion/react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import Dashboard from './Dashboard'
+import Work from './Work'
+import { profile as person } from './data'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const links = {
+  work: 'Projects',
+  experience: 'Experience',
+  about: 'About',
+  contact: 'Get in touch',
+}
+function Navbar() {
+  const [open, toggle] = useState(false)
+  const [active, setActive] = useState('')
+  const trigger = useRef(null)
+  const { scrollY, scrollYProgress } = useScroll()
+  const shadow = useTransform(
+    scrollY,
+    [0, 80],
+    ['0 3px 18px #0000', '0 3px 18px #0000000a'],
+  )
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const bottom = y + innerHeight >= document.documentElement.scrollHeight - 2
+    setActive(
+      bottom
+        ? 'contact'
+        : Object.keys(links).findLast(
+            (id) =>
+              document.getElementById(id)?.getBoundingClientRect().top <=
+              innerHeight * 0.35,
+          ) || '',
+    )
+  })
+  useEffect(() => {
+    function escape(e) {
+      if (open && e.key === 'Escape') {
+        toggle(false)
+        trigger.current.focus()
+      }
+    }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [open])
+  return (
+    <motion.header
+      style={{ boxShadow: shadow }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false)
+      }}
+    >
+      <div className="wrap row">
+        <a className="brand" href="#home" onClick={() => toggle(false)}>
+          <span>{person.initials}</span>
+          {person.name}
+          <em>/ {person.affiliation}</em>
+        </a>
+        <button
+          className="menu"
+          ref={trigger}
+          aria-expanded={open}
+          aria-controls="nav"
+          aria-label="Navigation menu"
+          onClick={() => toggle(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="nav" className={open ? 'open' : ''}>
+          {Object.entries(links).map(([id, label]) => (
+            <a
+              key={id}
+              aria-current={active === id ? 'location' : undefined}
+              href={'#' + id}
+              onClick={() => toggle(false)}
+            >
+              {label}
+              {id === 'contact' && <ArrowUpRight size={12} strokeWidth={3} />}
+            </a>
+          ))}
+          {person.resume && <a href={person.resume}>Résumé ↗</a>}
+        </nav>
+      </div>
+      <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
+    </motion.header>
+  )
+}
 
+function Hero() {
+  const enter = (delay) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.55, delay, ease: [0.2, 0.7, 0.25, 1] },
+  })
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+      <div className="wrap hero">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          <motion.b {...enter(0)}>{person.tagline}</motion.b>
+          <motion.h1 {...enter(0.05)}>
+            {person.headline[0]}
+            <br />
+            {person.headline[1]}<span>{person.headline[2]}</span>
+          </motion.h1>
+          <motion.p {...enter(0.12)}>{person.intro}</motion.p>
+          <motion.div {...enter(0.18)} className="actions">
+            <a href="#work">
+              Explore projects <ArrowUpRight />
+            </a>
+            <a href="#about">
+              A little about me <ArrowUpRight />
+            </a>
+          </motion.div>
+          <motion.div {...enter(0.23)} className="facts">
+            {person.facts.map((f) => (
+              <span key={f}>{f}</span>
+            ))}
+          </motion.div>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <motion.div className="illustration" {...enter(0.2)}>
+          <Dashboard />
+        </motion.div>
+      </div>
+      <div className="strip">
+        <div className="wrap">
+          <b>What I work on</b>
+          {person.focus.map((f) => (
+            <span key={f}>{f}</span>
+          ))}
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      </div>
     </>
   )
 }
 
-export default App
+function Section({ id, title, children }) {
+  return (
+    <motion.section
+      id={id}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45 }}
+    >
+      <div className="wrap block split">
+        <h2>{title}</h2>
+        <div>{children}</div>
+      </div>
+    </motion.section>
+  )
+}
+
+export default function App() {
+  const reduce = useReducedMotion()
+  return (
+    <MotionConfig
+      reducedMotion="user"
+      transition={reduce ? { duration: 0 } : { duration: 0.35 }}
+    >
+      <Navbar />
+      <main id="home">
+        <Hero />
+        <Work />
+        <Section id="experience" title="Experience">
+          {person.experience.map(({date, role, description, company, link, logo}) => (
+            <article key={role}>
+              <b>{date}</b>
+              <h3>{role}</h3>
+              <a className="company" href={link}><img width="32" height="32" src={logo} alt="" />{company} ↗</a>
+              <p>{description}</p>
+            </article>
+          ))}
+        </Section>
+        <Section id="about" title="About me">
+          <p>{person.about}</p>
+        </Section>
+        <Section id="contact" title="Get in touch">
+          <p>{person.contact}</p>
+          {person.email && (
+            <a href={'mailto:' + person.email}>{person.email} ↗</a>
+          )}
+          {person.github && <a href={person.github}>GitHub ↗</a>}
+          {person.linkedin && <a href={person.linkedin}>LinkedIn ↗</a>}
+          {!person.github && !person.linkedin && !person.email && (
+            <small>Contact details coming soon.</small>
+          )}
+        </Section>
+      </main>
+      <footer className="wrap row">
+        © {person.name}
+        <a href="#home">Back to top ↑</a>
+      </footer>
+    </MotionConfig>
+  )
+}
