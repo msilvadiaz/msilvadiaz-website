@@ -28,45 +28,59 @@ export const profile = {
     {
       "role": "Data Science Intern",
       "company": "Scotiabank",
-      "description": "Automation in Scotiabank Colombia operations",
+      "description": "Built a Python pipeline for Scotiabank’s Colombia operations that automated AI quality assessments and improved model accuracy by 11%.",
       "date": "Sep 2026 – Dec 2026",
       "logo": "/scotiabank.png",
       "logoAlt": "Scotiabank logo",
-      "link": "https://www.scotiabank.com/ca/en/about.html"
+      "link": "https://www.scotiabank.com/ca/en/about.html",
+      "stack": [
+        "Python",
+        "LLM orchestration"
+      ]
     },
     {
       "role": "Business Analyst Intern",
       "company": "Scotia Wealth Management",
-      "description": "Automated documentation workflows & monitored trade activity.",
+      "description": "Automated Excel reports with VBA and built a tool to group monthly trades for analysis. Reviewed trading activity and client records with compliance and anti-money laundering teams.",
       "date": "Jan 2026 – Apr 2026",
       "logo": "/scotiabank.png",
       "logoAlt": "Scotiabank logo",
-      "link": "https://www.scotiawealthmanagement.com/ca/en/about-us.html"
-    },
-    {
-      "role": "Autonomy Software Developer",
-      "company": "Waterloo Aerial Robotics Group",
-      "description": "Designed parameter verification & data processing system for reliability testing.",
-      "date": "Aug 2025 – Dec 2025",
-      "logo": "/WARG.png",
-      "logoAlt": "Waterloo Aerial Robotics Group logo",
-      "link": "https://www.uwarg.com/"
+      "link": "https://www.scotiawealthmanagement.com/ca/en/about-us.html",
+      "stack": [
+        "Excel VBA",
+        "Trade analysis",
+        "AML"
+      ]
     },
     {
       "role": "Compliance Analyst Intern",
       "company": "IPEX by Aliaxis",
-      "description": "Developed product quality documentation to support manufacturing operations across North America.",
+      "description": "Developed quality plans for over 500 thermoplastic products used in municipal water systems. Worked with engineers across plants to document defects and standardize compliance checks.",
       "date": "May 2025 – Aug 2025",
       "logo": "/IPEX.png",
       "logoAlt": "IPEX logo",
-      "link": "https://ipexna.com/"
+      "link": "https://ipexna.com/",
+      "stack": [
+        "Quality assurance",
+        "Risk assessment"
+      ]
     }
   ],
-  "about": "I’m originally from Peru. My interests span data science, software development, and finance. My work has taken me from testing autonomous aircraft software to automating documentation and monitoring trades in wealth management.",
+  "about": "I’m originally from Peru. My interests span data science, software development, and finance. My work has taken me from quality planning for water infrastructure products to automating documentation and monitoring trades in wealth management.",
   "contact": "Interested in working together? I’d love to hear about opportunities in data science, software development, and finance."
 }
 
 export const projects = [
+  {
+    "title": "AI QA Assessment System",
+    "category": "Automation",
+    "problem": "How can QA teams automate model inference and improve assessment accuracy?",
+    "steps": ["Process", "Infer", "Assess"],
+    "visual": "workflow",
+    "approach": "Built an end-to-end Python pipeline to process data and orchestrate LLM calls. A custom standalone interface runs the pipeline and automates inference through Copilot in the browser.",
+    "result": "Improved model accuracy by 11% over the previous model.",
+    "stack": ["Python", "Copilot", "LLM orchestration"]
+  },
   {
     "title": "Stock Portfolio Analysis Tool",
     "category": "Finance",

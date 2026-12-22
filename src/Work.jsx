@@ -143,6 +143,29 @@ function Detail({ project: p, close }) {
   )
 }
 
+export function Experience({ roles }) {
+  return (
+    <section className="wrap block" id="experience">
+      <b>Experience</b>
+      <h2>Where I’ve worked</h2>
+      <div className="grid">
+        {roles.map(({ date, role, company, link, logo, description, stack }) => (
+          <article className="copy" key={company + date}>
+            <b>{date}</b>
+            <h3>{role}</h3>
+            <a className="company" href={link}>
+              <img width="32" height="32" src={logo} alt="" />
+              {company} <ArrowUpRight size={16} />
+            </a>
+            <p>{description}</p>
+            <Badges stack={stack} />
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function Work() {
   const [filter, setFilter] = useState('All')
   const [selected, select] = useState(null)

@@ -9,13 +9,13 @@ import {
 } from 'motion/react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Dashboard from './Dashboard'
-import Work from './Work'
+import Work, { Experience } from './Work'
 import { profile as person } from './data'
 import './App.css'
 
 const links = {
-  work: 'Projects',
   experience: 'Experience',
+  work: 'Projects',
   about: 'About',
   contact: 'Get in touch',
 }
@@ -170,17 +170,8 @@ export default function App() {
       <Navbar />
       <main id="home">
         <Hero />
+        <Experience roles={person.experience} />
         <Work />
-        <Section id="experience" title="Experience">
-          {person.experience.map(({date, role, description, company, link, logo}) => (
-            <article key={role}>
-              <b>{date}</b>
-              <h3>{role}</h3>
-              <a className="company" href={link}><img width="32" height="32" src={logo} alt="" />{company} ↗</a>
-              <p>{description}</p>
-            </article>
-          ))}
-        </Section>
         <Section id="about" title="About me">
           <p>{person.about}</p>
         </Section>

@@ -314,11 +314,6 @@ dialog h3 {
 dialog .flow {
   margin: 30px 0;
 }
-.split article + article {
-  border-top: var(--line);
-  margin-top: 32px;
-  padding-top: 32px;
-}
 .split > div > p {
   font-size: clamp(20px, 2vw, 27px);
   line-height: 1.5;
@@ -549,7 +544,7 @@ nav a svg {
   margin-left: 3px;
 }
 
-.split .company {
+.company {
   display: inline-flex;
   align-items: center;
   gap: 10px;
