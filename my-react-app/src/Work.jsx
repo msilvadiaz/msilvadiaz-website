@@ -52,7 +52,7 @@ function Preview({ project }) {
           <svg viewBox="0 0 300 110">
             <path
               d="M0 10H300M0 40H300M0 70H300M0 100H300"
-              stroke="black"
+              stroke="var(--ink)"
               opacity=".12"
             />
             {visual === 'bars' ? (
@@ -64,7 +64,7 @@ function Preview({ project }) {
                   width="15"
                   height={h}
                   rx="3"
-                  fill={i === 10 ? 'currentColor' : 'black'}
+                  fill={i === 10 ? 'currentColor' : 'var(--ink)'}
                 />
               ))
             ) : (
@@ -72,7 +72,7 @@ function Preview({ project }) {
                 <path
                   d="M0 84L30 78L60 46L90 66L120 38L150 53L180 25L210 39L240 18L270 31L300 8"
                   fill="none"
-                  stroke="black"
+                  stroke="var(--ink)"
                   strokeWidth="2"
                 />
                 <path

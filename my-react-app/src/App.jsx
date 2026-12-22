@@ -7,8 +7,7 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from 'motion/react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import Dashboard from './Dashboard'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import Work from './Work'
 import { profile as person } from './data'
 import './App.css'
@@ -20,6 +19,13 @@ const links = {
   contact: 'Get in touch',
 }
 function Navbar() {
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
+  useEffect(() => {
+    const theme = dark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [dark])
+
   const [open, toggle] = useState(false)
   const [active, setActive] = useState('')
   const trigger = useRef(null)
@@ -67,6 +73,15 @@ function Navbar() {
           <em>/ {person.affiliation}</em>
         </a>
         <button
+          className="theme-toggle"
+          aria-label="Dark mode"
+          aria-pressed={dark}
+          onClick={() => setDark(!dark)}
+        >
+          {dark ? <Sun size={17} /> : <Moon size={17} />}
+          <span>{dark ? 'Light' : 'Dark'}</span>
+        </button>
+        <button
           className="menu"
           ref={trigger}
           aria-expanded={open}
@@ -103,9 +118,13 @@ function Hero() {
     transition: { duration: 0.55, delay, ease: [0.2, 0.7, 0.25, 1] },
   })
   return (
-    <>
-      <div className="wrap hero">
-        <div>
+    <section className="hero">
+      <span className="scene-caption">
+        <span className="lima">Lima, Peru</span>
+        <span className="toronto">Toronto, Canada</span>
+      </span>
+      <div className="wrap">
+        <div className="hero-copy">
           <motion.b {...enter(0)}>{person.tagline}</motion.b>
           <motion.h1 {...enter(0.05)}>
             {person.headline[0]}
@@ -121,25 +140,9 @@ function Hero() {
               A little about me <ArrowUpRight />
             </a>
           </motion.div>
-          <motion.div {...enter(0.23)} className="facts">
-            {person.facts.map((f) => (
-              <span key={f}>{f}</span>
-            ))}
-          </motion.div>
-        </div>
-        <motion.div className="illustration" {...enter(0.2)}>
-          <Dashboard />
-        </motion.div>
-      </div>
-      <div className="strip">
-        <div className="wrap">
-          <b>What I work on</b>
-          {person.focus.map((f) => (
-            <span key={f}>{f}</span>
-          ))}
         </div>
       </div>
-    </>
+    </section>
   )
 }
 
