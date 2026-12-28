@@ -52,7 +52,7 @@ function Preview({ project }) {
           <svg viewBox="0 0 300 110">
             <path
               d="M0 10H300M0 40H300M0 70H300M0 100H300"
-              stroke="black"
+              stroke="var(--ink)"
               opacity=".12"
             />
             {visual === 'bars' ? (
@@ -64,7 +64,7 @@ function Preview({ project }) {
                   width="15"
                   height={h}
                   rx="3"
-                  fill={i === 10 ? 'currentColor' : 'black'}
+                  fill={i === 10 ? 'currentColor' : 'var(--ink)'}
                 />
               ))
             ) : (
@@ -72,7 +72,7 @@ function Preview({ project }) {
                 <path
                   d="M0 84L30 78L60 46L90 66L120 38L150 53L180 25L210 39L240 18L270 31L300 8"
                   fill="none"
-                  stroke="black"
+                  stroke="var(--ink)"
                   strokeWidth="2"
                 />
                 <path
@@ -101,7 +101,7 @@ function Badges({ stack }) {
   )
 }
 
-function Detail({ project: p, close }) {
+function DetailDialog({ label, title, close, children }) {
   const ref = useRef(null)
   return (
     <motion.dialog
@@ -120,7 +120,7 @@ function Detail({ project: p, close }) {
     >
       <article>
         <div className="row">
-          <b>{p.category}</b>
+          <b>{label}</b>
           <button
             aria-label="Close details"
             onClick={() => ref.current.close()}
@@ -128,40 +128,67 @@ function Detail({ project: p, close }) {
             <X />
           </button>
         </div>
-        <h2 id="title">{p.title}</h2>
-        <h3>Problem</h3>
-        <p>{p.problem}</p>
-        <Workflow steps={p.steps} />
-        <h3>Approach</h3>
-        <p>{p.approach}</p>
-        <Badges stack={p.stack} />
-        {p.result && <p>{p.result}</p>}
-        {p.github && <a href={p.github}>GitHub ↗</a>}
-        {p.demo && <a href={p.demo}>Open project ↗</a>}
+        <h2 id="title">{title}</h2>
+        {children}
       </article>
     </motion.dialog>
   )
 }
 
+function Detail({ project: p, close }) {
+  return (
+    <DetailDialog label={p.category} title={p.title} close={close}>
+      <h3>Problem</h3>
+      <p>{p.problem}</p>
+      <Workflow steps={p.steps} />
+      <h3>Approach</h3>
+      <p>{p.approach}</p>
+      <Badges stack={p.stack} />
+      {p.result && <p>{p.result}</p>}
+      {p.github && <a href={p.github}>GitHub ↗</a>}
+      {p.demo && <a href={p.demo}>Open project ↗</a>}
+    </DetailDialog>
+  )
+}
+
+function RoleDetail({ job, close }) {
+  return (
+    <DetailDialog label={job.date} title={job.role} close={close}>
+      <a className="company" href={job.link}>
+        <img width="32" height="32" src={job.logo} alt="" />
+        {job.company} <ArrowUpRight size={16} />
+      </a>
+      <p>{job.description}</p>
+      <Badges stack={job.stack} />
+    </DetailDialog>
+  )
+}
+
 export function Experience({ roles }) {
+  const [selected, select] = useState(null)
   return (
     <section className="wrap block" id="experience">
       <b>Experience</b>
       <h2>Where I’ve worked</h2>
       <div className="grid">
-        {roles.map(({ date, role, company, link, logo, description, stack }) => (
-          <article className="copy" key={company + date}>
-            <b>{date}</b>
-            <h3>{role}</h3>
-            <a className="company" href={link}>
-              <img width="32" height="32" src={logo} alt="" />
-              {company} <ArrowUpRight size={16} />
-            </a>
-            <p>{description}</p>
-            <Badges stack={stack} />
+        {roles.map((job) => (
+          <article className="copy" key={job.company + job.date}>
+            <b>{job.date}</b>
+            <h3>
+              <button onClick={() => select(job)} aria-haspopup="dialog">
+                {job.role}
+                <ArrowUpRight />
+              </button>
+            </h3>
+            <span className="company">
+              <img width="32" height="32" src={job.logo} alt="" />
+              {job.company}
+            </span>
+            <Badges stack={job.stack} />
           </article>
         ))}
       </div>
+      {selected && <RoleDetail job={selected} close={() => select(null)} />}
     </section>
   )
 }

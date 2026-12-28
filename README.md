@@ -1,21 +1,26 @@
-# Redline
+# Martin Silva-Diaz | Personal Portfolio
 
-Single-page engineering portfolio built with React, Vite, Motion and Lucide. Tested with Node 24.
+My personal portfolio website showcasing my professional experience, technical projects, and interests in software development, data science, and artificial intelligence.
 
-From the repository root:
+## Features
 
-```sh
-cd my-react-app
-npm ci
-npm run dev
-```
+- **About Me** - My background, education, and interests.
+- **Experience** - Professional roles and industry experience.
+- **Projects** - Selected technical projects and their implementations.
+- **Resume** - Access to my latest resume.
+- **Contact** - Links to my professional profiles and email.
+- Responsive design with light and dark mode support.
 
-Run `npm run lint` and `npm run build` in that directory. Use `npm run preview` to serve the production files from `dist/`.
+## Tech Stack
 
-## Customize before publishing
+- React
+- JavaScript
+- CSS
+- Vite
+- Motion
+- Lucide React
 
-Edit `src/data.js` to replace the sample identity, bio, education, interests and project concepts. Set email to a plain email address and github and linkedin to full profile URLs. Add the résumé PDF to public and set resume to its site path, for example /resume.pdf. Empty destinations stay hidden.
+**Martin Silva-Diaz**  
+Engineering Undergraduate — University of Waterloo
 
-Each project can include github, demo and result fields. Add only verified outcomes. The visual options are workflow, checks, bars and forecast. Update the concept labels in Work.jsx when replacing examples with completed work.
-
-Dashboard.jsx contains illustrative metrics. Global tokens and hero styles live in index.css. Dashboard, project and responsive rules live in App.css.
+[LinkedIn](https://www.linkedin.com/in/martinsilvadiaz/) • [GitHub](https://github.com/msilvadiaz)

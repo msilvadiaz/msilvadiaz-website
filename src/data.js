@@ -1,7 +1,6 @@
 export const profile = {
   "name": "Martin Silva-Diaz",
   "initials": "MS",
-  "affiliation": "Waterloo Engineering",
   "github": "https://github.com/msilvadiaz",
   "linkedin": "https://www.linkedin.com/in/martinsilvadiaz/",
   "email": "martin.eduardo.silva.diaz@gmail.com",
@@ -12,13 +11,13 @@ export const profile = {
     "Software development",
     "Finance"
   ],
-  "tagline": "Management Engineering · University of Waterloo",
+  "tagline": "Engineering Undergraduate · University of Waterloo",
   "headline": [
     "Martin",
     "Silva-Diaz",
     "."
   ],
-  "intro": "I study Management Engineering at the University of Waterloo, specializing in artificial intelligence. I build software to analyze financial data and automate everyday tasks.",
+  "intro": "Engineering student at the University of Waterloo, specializing in artificial intelligence. Outside of school I like to lift weights & watch sports.",
   "facts": [
     "Waterloo Engineering",
     "AI specialization",
@@ -28,7 +27,7 @@ export const profile = {
     {
       "role": "Data Science Intern",
       "company": "Scotiabank",
-      "description": "Built a Python pipeline for Scotiabank’s Colombia operations that automated AI quality assessments and improved model accuracy by 11%.",
+      "description": "I built a Python pipeline that automated model evaluations through Copilot and improved classification accuracy by 11%. I also analyzed thousands of conversation excerpts to identify recurring themes and built Power BI dashboards to compare A/B test results. I discussed the findings in Spanish with colleagues in Colombia.",
       "date": "Sep 2026 – Dec 2026",
       "logo": "/scotiabank.png",
       "logoAlt": "Scotiabank logo",
@@ -41,7 +40,7 @@ export const profile = {
     {
       "role": "Business Analyst Intern",
       "company": "Scotia Wealth Management",
-      "description": "Automated Excel reports with VBA and built a tool to group monthly trades for analysis. Reviewed trading activity and client records with compliance and anti-money laundering teams.",
+      "description": "I used VBA to automate monthly Excel reports and built a tool that grouped trades by category for analysis. This reduced manual work and made reporting more consistent. I also reviewed client trades for quality checks that informed communications with external agencies.",
       "date": "Jan 2026 – Apr 2026",
       "logo": "/scotiabank.png",
       "logoAlt": "Scotiabank logo",
@@ -55,7 +54,7 @@ export const profile = {
     {
       "role": "Compliance Analyst Intern",
       "company": "IPEX by Aliaxis",
-      "description": "Developed quality plans for over 500 thermoplastic products used in municipal water systems. Worked with engineers across plants to document defects and standardize compliance checks.",
+      "description": "I developed risk-based quality and testing plans for more than 500 thermoplastic products used in municipal water systems across North America. I worked with engineers and quality teams across plants to meet regulatory requirements and designed forms to record and measure defects that could pose safety risks.",
       "date": "May 2025 – Aug 2025",
       "logo": "/IPEX.png",
       "logoAlt": "IPEX logo",
@@ -66,7 +65,7 @@ export const profile = {
       ]
     }
   ],
-  "about": "I’m originally from Peru. My interests span data science, software development, and finance. My work has taken me from quality planning for water infrastructure products to automating documentation and monitoring trades in wealth management.",
+  "about": "I’m originally from Peru and now study engineering at Waterloo. I enjoy applying what I’ve learned in programming and statistics to machine learning and AI projects. At Scotiabank, I used those skills to evaluate how accurately language models classified conversations.",
   "contact": "Interested in working together? I’d love to hear about opportunities in data science, software development, and finance."
 }
 
