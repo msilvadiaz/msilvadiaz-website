@@ -577,3 +577,19 @@ dialog .company,
 dialog .company {
   margin-bottom: 20px;
 }
+
+@media (orientation: portrait) {
+  .hero, [data-theme='dark'] .hero {
+    background: none;
+    min-height: 0;
+    padding: 56px 0;
+  }
+  .scene-caption {
+    display: none;
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+  }
+}
