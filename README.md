@@ -19,8 +19,3 @@ My personal portfolio website showcasing my professional experience, technical p
 - Vite
 - Motion
 - Lucide React
-
-**Martin Silva-Diaz**  
-Engineering Undergraduate — University of Waterloo
-
-[LinkedIn](https://www.linkedin.com/in/martinsilvadiaz/) • [GitHub](https://github.com/msilvadiaz)
