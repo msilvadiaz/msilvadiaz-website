@@ -102,7 +102,7 @@ function Navbar() {
               {id === 'contact' && <ArrowUpRight size={12} strokeWidth={3} />}
             </a>
           ))}
-          {person.resume && <a href={person.resume}>Résumé ↗</a>}
+          {person.resume && <a href={person.resume}>Resume</a>}
         </nav>
       </div>
       <motion.div className="progress" style={{ scaleX: scrollYProgress }} />

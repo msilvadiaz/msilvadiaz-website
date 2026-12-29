@@ -167,25 +167,19 @@ aside [aria-pressed='true'] {
 .block > div > b {
   margin-bottom: 12px;
 }
-.filters,
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.filters {
-  margin: 32px 0;
-}
-.filters button,
 .badges span {
   font-size: 13px;
   padding: 12px 16px;
   border: var(--line);
   border-radius: 8px;
 }
-.filters [aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--surface);
+#work .grid {
+  margin-top: 32px;
 }
 .grid,
 .split {
@@ -212,6 +206,24 @@ aside [aria-pressed='true'] {
   display: grid;
   place-items: center;
   overflow: hidden;
+}
+.loan-preview {
+  grid-template-columns: 1.326fr 1.612fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1%;
+  padding: 0 1%;
+  background: white;
+}
+.loan-preview img {
+  max-height: 100%;
+  object-fit: contain;
+  width: 100%;
+  min-width: 0;
+}
+.qa-preview {
+  width: 100%;
+  object-fit: contain;
+  background: white;
 }
 .preview > div {
   width: 78%;
@@ -494,10 +506,6 @@ footer {
   }
   .stack small {
     font-size: 8px;
-  }
-  .filters button {
-    font-size: 12px;
-    padding: 12px;
   }
   .preview {
     height: 190px;

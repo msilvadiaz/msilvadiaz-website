@@ -7,10 +7,9 @@ import {
   Play,
   ChartLine,
 } from 'lucide-react'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion } from 'motion/react'
 import { projects } from './data'
 
-const categories = ['All', ...new Set(projects.map((p) => p.category))]
 
 function Workflow({ steps }) {
   return (
@@ -32,13 +31,28 @@ function Workflow({ steps }) {
 }
 
 function Preview({ project }) {
-  const { visual, steps } = project
+  const { visual } = project
+  if (visual === 'loan') {
+    return (
+      <div className="preview loan-preview" role="img" aria-label="Loan feature correlations and interest rate distributions for fully paid and charged-off loans">
+        <img src="/loan-correlation.png" alt="" />
+        <img src="/loan-interest.png" alt="" />
+      </div>
+    )
+  }
+  if (visual === "qa") {
+    return (
+      <img
+        className="preview qa-preview"
+        src="/qa-workflow.png"
+        alt="QA workflow from workbook preparation through Copilot evidence collection, validation, scoring and export"
+      />
+    )
+  }
   return (
     <div className="preview" aria-hidden="true">
       <div>
-        {visual === 'workflow' ? (
-          <Workflow steps={steps} />
-        ) : visual === 'checks' ? (
+        {visual === 'checks' ? (
           <div className="checks">
             {['Schema', 'Required fields', 'Unique keys'].map((label, i) => (
               <div className="row" key={label}>
@@ -194,7 +208,6 @@ export function Experience({ roles }) {
 }
 
 export default function Work() {
-  const [filter, setFilter] = useState('All')
   const [selected, select] = useState(null)
   return (
     <section className="wrap block" id="work">
@@ -205,47 +218,30 @@ export default function Work() {
       >
         <b>Projects</b>
         <h2>Selected work</h2>
-        <div className="filters">
-          {categories.map((c) => (
-            <button
-              key={c}
-              aria-pressed={filter === c}
-              onClick={() => setFilter(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
       </motion.div>
       <div className="grid">
-        <AnimatePresence mode="popLayout">
-          {projects
-            .filter((p) => filter === 'All' || p.category === filter)
-            .map((p, i) => (
-              <motion.article
-                layout="position"
-                key={p.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.32, delay: (i % 2) * 0.05 }}
-              >
-                <Preview project={p} />
-                <div className="copy">
-                  <b>{p.category}</b>
-                  <h3>
-                    <button onClick={() => select(p)} aria-haspopup="dialog">
-                      {p.title}
-                      <ArrowUpRight />
-                    </button>
-                  </h3>
-                  <p>{p.problem}</p>
-                  <Badges stack={p.stack} />
-                </div>
-              </motion.article>
-            ))}
-        </AnimatePresence>
+        {projects.map((p, i) => (
+          <motion.article
+            key={p.title}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.32, delay: (i % 2) * 0.05 }}
+          >
+            <Preview project={p} />
+            <div className="copy">
+              <b>{p.category}</b>
+              <h3>
+                <button onClick={() => select(p)} aria-haspopup="dialog">
+                  {p.title}
+                  <ArrowUpRight />
+                </button>
+              </h3>
+              <p>{p.problem}</p>
+              <Badges stack={p.stack} />
+            </div>
+          </motion.article>
+        ))}
       </div>
       {selected && <Detail project={selected} close={() => select(null)} />}
     </section>

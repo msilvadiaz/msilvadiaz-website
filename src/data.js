@@ -11,7 +11,7 @@ export const profile = {
     "Software development",
     "Finance"
   ],
-  "tagline": "Engineering Undergraduate · University of Waterloo",
+  "tagline": "UWaterloo Engineering",
   "headline": [
     "Martin",
     "Silva-Diaz",
@@ -65,8 +65,8 @@ export const profile = {
       ]
     }
   ],
-  "about": "I’m originally from Peru and now study engineering at Waterloo. I enjoy applying what I’ve learned in programming and statistics to machine learning and AI projects. At Scotiabank, I used those skills to evaluate how accurately language models classified conversations.",
-  "contact": "Interested in working together? I’d love to hear about opportunities in data science, software development, and finance."
+  "about": "I’m originally from Peru and am now studying management engineering at the University of Waterloo. I enjoy applying what I’ve learned in programming and statistics to machine learning and AI. At Scotiabank, I used those skills to evaluate how accurately language models performed in real financial workflows.",
+  "contact": "Always open to talk about anything, please reach me at"
 }
 
 export const projects = [
@@ -75,7 +75,7 @@ export const projects = [
     "category": "Automation",
     "problem": "How can QA teams automate model inference and improve assessment accuracy?",
     "steps": ["Process", "Infer", "Assess"],
-    "visual": "workflow",
+    "visual": "qa",
     "approach": "Built an end-to-end Python pipeline to process data and orchestrate LLM calls. A custom standalone interface runs the pipeline and automates inference through Copilot in the browser.",
     "result": "Improved model accuracy by 11% over the previous model.",
     "stack": ["Python", "Copilot", "LLM orchestration"]
@@ -107,7 +107,7 @@ export const projects = [
       "Train",
       "Compare"
     ],
-    "visual": "workflow",
+    "visual": "loan",
     "approach": "Created a loan default prediction workflow using LendingClub data, including exploratory analysis, feature engineering, class imbalance handling, and model comparison across Logistic Regression, XGBoost, and Random Forest.",
     "stack": [
       "Pandas",
