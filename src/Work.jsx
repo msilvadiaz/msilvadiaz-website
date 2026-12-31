@@ -32,6 +32,15 @@ function Workflow({ steps }) {
 
 function Preview({ project }) {
   const { visual } = project
+  if (visual === 'portfolio') {
+    return (
+      <img
+        className="preview portfolio-preview"
+        src="/stock-portfolio.png"
+        alt="Historical portfolio value ending at $7,893.81 and efficient frontier comparing return with volatility"
+      />
+    )
+  }
   if (visual === 'loan') {
     return (
       <div className="preview loan-preview" role="img" aria-label="Loan feature correlations and interest rate distributions for fully paid and charged-off loans">

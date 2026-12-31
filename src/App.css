@@ -220,6 +220,11 @@ aside [aria-pressed='true'] {
   width: 100%;
   min-width: 0;
 }
+.portfolio-preview {
+  width: 100%;
+  object-fit: contain;
+  background: #070b19;
+}
 .qa-preview {
   width: 100%;
   object-fit: contain;

@@ -89,7 +89,7 @@ export const projects = [
       "Analyze",
       "Allocate"
     ],
-    "visual": "forecast",
+    "visual": "portfolio",
     "approach": "Developed a full-stack portfolio analysis platform that tracks customized portfolios, visualizes performance, computes the efficient frontier and recommends allocations based on risk preferences.",
     "stack": [
       "Pandas",
