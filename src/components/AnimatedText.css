@@ -1,0 +1,11 @@
+.text-anchor {
+  display: block;
+  position: relative;
+}
+
+.text-effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}

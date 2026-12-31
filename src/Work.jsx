@@ -1,3 +1,4 @@
+import AnimatedText from './components/AnimatedText'
 import { useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -151,7 +152,7 @@ function DetailDialog({ label, title, close, children }) {
             <X />
           </button>
         </div>
-        <h2 id="title">{title}</h2>
+        <h2 id="title"><AnimatedText text={title} /></h2>
         {children}
       </article>
     </motion.dialog>
@@ -161,10 +162,10 @@ function DetailDialog({ label, title, close, children }) {
 function Detail({ project: p, close }) {
   return (
     <DetailDialog label={p.category} title={p.title} close={close}>
-      <h3>Problem</h3>
+      <h3><AnimatedText text="Problem" /></h3>
       <p>{p.problem}</p>
       <Workflow steps={p.steps} />
-      <h3>Approach</h3>
+      <h3><AnimatedText text="Approach" /></h3>
       <p>{p.approach}</p>
       <Badges stack={p.stack} />
       {p.result && <p>{p.result}</p>}
@@ -192,7 +193,7 @@ export function Experience({ roles }) {
   return (
     <section className="wrap block" id="experience">
       <b>Experience</b>
-      <h2>Where I’ve worked</h2>
+      <h2><AnimatedText text="Where I’ve worked" /></h2>
       <div className="grid">
         {roles.map((job) => (
           <article className="copy" key={job.company + job.date}>
@@ -226,7 +227,7 @@ export default function Work() {
         viewport={{ once: true }}
       >
         <b>Projects</b>
-        <h2>Selected work</h2>
+        <h2><AnimatedText text="Selected work" /></h2>
       </motion.div>
       <div className="grid">
         {projects.map((p, i) => (

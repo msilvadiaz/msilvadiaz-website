@@ -1,7 +1,9 @@
+import AnimatedText from './components/AnimatedText'
 import { useState, useRef, useEffect } from 'react'
 import {
   motion,
   MotionConfig,
+  useInView,
   useScroll,
   useTransform,
   useMotionValueEvent,
@@ -126,9 +128,16 @@ function Hero() {
         <div className="hero-copy">
           <motion.b {...enter(0)}>{person.tagline}</motion.b>
           <motion.h1 {...enter(0.05)}>
-            {person.headline[0]}
-            <br />
-            {person.headline[1]}<span>{person.headline[2]}</span>
+            <AnimatedText
+              text={person.headline[0] + '\n' + person.headline.slice(1).join('')}
+              preset="scramble"
+              trigger="onMount"
+              delay={0.18}
+            >
+              {person.headline[0]}
+              <br />
+              {person.headline[1]}<span className="period">{person.headline[2]}</span>
+            </AnimatedText>
           </motion.h1>
           <motion.p {...enter(0.12)}>{person.intro}</motion.p>
           <motion.div {...enter(0.18)} className="actions">
@@ -145,7 +154,11 @@ function Hero() {
   )
 }
 
-function Section({ id, title, children }) {
+function Section({ id, title, description, children }) {
+  const heading = useRef(null)
+  const visible = useInView(heading, { once: true })
+  const trigger = visible ? 'onMount' : 'pending'
+
   return (
     <motion.section
       id={id}
@@ -155,8 +168,11 @@ function Section({ id, title, children }) {
       transition={{ duration: 0.45 }}
     >
       <div className="wrap block split">
-        <h2>{title}</h2>
-        <div>{children}</div>
+        <h2 ref={heading}><AnimatedText text={title} trigger={trigger} /></h2>
+        <div>
+          <p><AnimatedText text={description} trigger={trigger} delay={0.14} /></p>
+          {children}
+        </div>
       </div>
     </motion.section>
   )
@@ -174,11 +190,8 @@ export default function App() {
         <Hero />
         <Experience roles={person.experience} />
         <Work />
-        <Section id="about" title="About me">
-          <p>{person.about}</p>
-        </Section>
-        <Section id="contact" title="Get in touch">
-          <p>{person.contact}</p>
+        <Section id="about" title="About me" description={person.about} />
+        <Section id="contact" title="Get in touch" description={person.contact}>
           {person.email && (
             <a href={'mailto:' + person.email}>{person.email} ↗</a>
           )}

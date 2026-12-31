@@ -236,7 +236,8 @@ h1 {
   line-height: 1.05;
   margin: 24px 0 26px;
 }
-h1 span {
+h1 .period,
+h1 [data-glyph="."] {
   color: var(--red);
 }
 .hero p {
