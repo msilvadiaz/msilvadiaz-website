@@ -22,14 +22,9 @@ My personal portfolio website showcasing my professional experience, technical p
 
 ### TextMotion
 
-AnimatedText imports the pinned Framer URL. Vite resolves it locally to the supplied
+AnimatedText implements the scramble and warp effects adapted from the
 [TextMotion source](https://framerusercontent.com/modules/QZy8U2QWEVDAPhbbl3Vi/oyQpMWKHoeJxc8eGpqKt/TextMotion.js)
-because the remote module needs Framer editor APIs and bare package imports.
-The formatted copy omits editor controls and metadata, sets canvas/static flags
-to false, and uses the existing motion/react entry point for Motion. Inline-safe
-spans and a data-glyph attribute preserve paragraph markup and the red period.
-The preset recipes and animation logic are original. No Framer CDN request or
-additional runtime package is required in development or on Vercel.
+using React and Motion. Reduced motion skips both effects.
 
 The wrapper keeps accessible text in flow and temporarily displays the preset
 above it. Timing values are seconds. About and Contact share a once-only heading

@@ -10,7 +10,7 @@ import {
   useReducedMotion,
 } from 'motion/react'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
-import Work, { Experience } from './Work'
+import Work from './Work'
 import { profile as person } from './data'
 import './App.css'
 
@@ -188,8 +188,7 @@ export default function App() {
       <Navbar />
       <main id="home">
         <Hero />
-        <Experience roles={person.experience} />
-        <Work />
+        <Work roles={person.experience} />
         <Section id="about" title="About me" description={person.about} />
         <Section id="contact" title="Get in touch" description={person.contact}>
           {person.email && (

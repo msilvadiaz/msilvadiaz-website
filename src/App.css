@@ -188,19 +188,98 @@ aside [aria-pressed='true'] {
   gap: var(--gap);
 }
 .grid {
-  position: relative;
+  grid-auto-rows: 1fr;
 }
 .grid article {
+  --angle: 9deg;
+  min-width: 0;
+  perspective: 1000px;
+}
+#experience article {
+  --angle: 5deg;
+  perspective: 1200px;
+  min-height: 480px;
+}
+.turn {
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: rotate .55s cubic-bezier(.4,0,.2,1), scale .25s;
+}
+.flipped .turn, .reverse {
+  rotate: y 180deg;
+}
+.face {
+  height: 100%;
+  background: var(--surface);
   border: var(--line);
   border-radius: var(--radius);
+  backface-visibility: hidden;
   position: relative;
-  transition: box-shadow var(--speed);
+  overflow-wrap: anywhere;
 }
-.grid article:hover {
-  box-shadow: 0 12px 35px #0001;
+.face:first-child {
+  overflow: clip;
+}
+.reverse {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(18px, 2vw, 28px);
+}
+.reverse .row {
+  border-bottom: var(--line);
+}
+.reverse button {
+  flex: 0 0 44px;
+  height: 44px;
+}
+.details {
+  overflow-y: auto;
+  padding: 18px 4px 28px;
+  outline-offset: -2px;
+}
+.details b {
+  display: block;
+  margin-bottom: 16px;
+}
+.details .flow {
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .grid article:not(.flipped) .turn {
+    transform: rotateX(calc(-1 * var(--y) * var(--angle))) rotateY(calc(var(--x) * var(--angle)));
+  }
+  .grid article:not(.flipped):hover .turn {
+    scale: 1.025;
+  }
+  #experience article:not(.flipped):hover .turn {
+    scale: 1.015;
+  }
+  article:not(.flipped):hover .face:first-child {
+    box-shadow: calc(-9px * var(--x)) calc(14px - 8px * var(--y)) 35px #0002;
+  }
+  .face:first-child::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
+    background: radial-gradient(circle at calc(50% + 50% * var(--x)) calc(50% + 50% * var(--y)), #fff3, transparent 65%);
+  }
+  article:not(.flipped):hover .face:first-child::after {
+    opacity: 1;
+  }
+  .copy .badges, .copy b {
+    translate: calc(4px * var(--x)) calc(4px * var(--y));
+    pointer-events: none;
+  }
 }
 .preview {
-  height: clamp(190px, 18vw, 260px);
+  height: clamp(170px, 15vw, 205px);
   background: color-mix(in srgb, var(--ink) 3%, transparent);
   border-bottom: var(--line);
   display: grid;
@@ -234,9 +313,7 @@ aside [aria-pressed='true'] {
   width: 78%;
   transition: transform 0.35s;
 }
-article:hover .preview > div {
-  transform: scale(1.035);
-}
+
 .preview svg[viewBox='0 0 300 110'],
 .checks {
   width: 100%;
@@ -280,9 +357,8 @@ meter::-moz-meter-bar {
 .flow div > svg {
   color: var(--muted);
 }
-.copy,
-dialog article {
-  padding: clamp(20px, 3vw, 40px);
+.copy {
+  padding: clamp(20px, 2vw, 26px);
 }
 .copy button {
   display: flex;
@@ -305,38 +381,12 @@ dialog article {
   padding: 6px 10px;
   color: var(--muted);
 }
-dialog {
-  border: none;
-  border-radius: var(--radius);
-  padding: 0;
-  width: min(94%, 620px);
-  max-height: 90dvh;
-}
-dialog::backdrop {
-  background: #0006;
-}
-dialog button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-}
-dialog h2 {
-  font-size: 36px;
-  margin: 12px 0 24px;
-}
-dialog h3 {
-  font-size: 20px;
-}
-dialog .flow {
-  margin: 30px 0;
-}
 .split > div > p {
   font-size: clamp(20px, 2vw, 27px);
   line-height: 1.5;
 }
 .split a,
-dialog a,
+.details a,
 .split small {
   display: inline-block;
   margin: 24px 20px 0 0;
@@ -399,7 +449,7 @@ footer {
     grid-template-columns: 100%;
   }
   .preview {
-    height: 235px;
+    height: 195px;
   }
   .preview > div {
     max-width: 425px;
@@ -528,6 +578,7 @@ footer {
   }
 }
 @media (max-width: 360px) {
+  .preview { height: 155px; }
   .actions {
     flex-wrap: wrap;
     gap: 6px;
@@ -557,13 +608,20 @@ nav a svg {
   margin-left: 3px;
 }
 
-#experience > h2 {
+#experience h2 {
   margin: 18px 0 clamp(28px, 3vw, 44px);
 }
 #experience .copy {
   padding: clamp(20px, 2vw, 28px);
 }
-#experience .badges {
+#experience .copy .company img {
+  width: 56px;
+  height: 56px;
+}
+#experience .copy .company {
+  margin: 12px 0;
+}
+.details .badges + p, #experience .copy p, #experience .badges {
   margin-top: 16px;
 }
 @media (min-width: 1150px) {
@@ -574,7 +632,7 @@ nav a svg {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-dialog .company,
+.details .company,
 .company {
   display: inline-flex;
   align-items: center;
@@ -587,7 +645,7 @@ dialog .company,
 .split > div {
   min-width: 0;
 }
-dialog .company {
+.details .company {
   margin-bottom: 20px;
 }
 

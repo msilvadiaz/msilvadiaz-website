@@ -1,14 +1,14 @@
 import AnimatedText from './components/AnimatedText'
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   ArrowRight,
-  X,
+  RotateCcw,
   Boxes,
   Play,
   ChartLine,
 } from 'lucide-react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion, useSpring } from 'motion/react'
 import { projects } from './data'
 
 
@@ -125,135 +125,138 @@ function Badges({ stack }) {
   )
 }
 
-function DetailDialog({ label, title, close, children }) {
-  const ref = useRef(null)
+function Detail({ project: p }) {
   return (
-    <motion.dialog
-      ref={(node) => {
-        ref.current = node
-        node?.showModal()
-      }}
-      aria-labelledby="title"
-      onClose={close}
-      onClick={(e) => {
-        if (e.target === ref.current) ref.current.close()
-      }}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-    >
-      <article>
-        <div className="row">
-          <b>{label}</b>
-          <button
-            aria-label="Close details"
-            onClick={() => ref.current.close()}
-          >
-            <X />
-          </button>
-        </div>
-        <h2 id="title"><AnimatedText text={title} /></h2>
-        {children}
-      </article>
-    </motion.dialog>
-  )
-}
-
-function Detail({ project: p, close }) {
-  return (
-    <DetailDialog label={p.category} title={p.title} close={close}>
-      <h3><AnimatedText text="Problem" /></h3>
+    <>
+      <h3>Problem</h3>
       <p>{p.problem}</p>
       <Workflow steps={p.steps} />
-      <h3><AnimatedText text="Approach" /></h3>
+      <h3>Approach</h3>
       <p>{p.approach}</p>
       <Badges stack={p.stack} />
       {p.result && <p>{p.result}</p>}
       {p.github && <a href={p.github}>GitHub ↗</a>}
       {p.demo && <a href={p.demo}>Open project ↗</a>}
-    </DetailDialog>
+    </>
   )
 }
 
-function RoleDetail({ job, close }) {
+function RoleDetail({ job }) {
   return (
-    <DetailDialog label={job.date} title={job.role} close={close}>
+    <>
       <a className="company" href={job.link}>
         <img width="32" height="32" src={job.logo} alt="" />
         {job.company} <ArrowUpRight size={16} />
       </a>
       <p>{job.description}</p>
       <Badges stack={job.stack} />
-    </DetailDialog>
+    </>
   )
 }
 
-export function Experience({ roles }) {
-  const [selected, select] = useState(null)
+function Card({ item, index, open, select }) {
+  const job = Boolean(item.company)
+  const title = item.role ?? item.title
+  const front = useRef(null)
+  const back = useRef(null)
+  const reduced = useReducedMotion()
+  const x = useSpring(0)
+  const y = useSpring(0)
+
+  function reset() {
+    x.set(0)
+    y.set(0)
+  }
+
+  function tilt(event) {
+    if (open || reduced || event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    x.set(2 * (event.clientX - rect.left) / rect.width - 1)
+    y.set(2 * (event.clientY - rect.top) / rect.height - 1)
+  }
+
+  const close = useCallback(() => {
+    select(null)
+    requestAnimationFrame(() => front.current?.focus({ preventScroll: true }))
+  }, [select])
+
+  useEffect(() => {
+    if (!open) return
+    back.current.scrollTop = 0
+    back.current.focus({ preventScroll: true })
+    function escape(event) {
+      if (event.key === 'Escape') close()
+    }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [open, close])
+
   return (
-    <section className="wrap block" id="experience">
-      <b>Experience</b>
-      <h2><AnimatedText text="Where I’ve worked" /></h2>
-      <div className="grid">
-        {roles.map((job) => (
-          <article className="copy" key={job.company + job.date}>
-            <b>{job.date}</b>
+    <motion.article
+      className={open ? 'flipped' : ''}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.32, delay: (index % 2) * 0.05 }}
+      onPointerMove={tilt} onPointerLeave={reset} onPointerCancel={reset}
+      style={{ '--x': x, '--y': y }}
+    >
+      <div className="turn">
+        <div className="face" inert={open}>
+          {!job && <Preview project={item} />}
+          <div className="copy">
+            <b>{item.date ?? item.category}</b>
             <h3>
-              <button onClick={() => select(job)} aria-haspopup="dialog">
-                {job.role}
-                <ArrowUpRight />
+              <button ref={front} onClick={() => { reset(); select(item) }}>
+                {title}<ArrowUpRight />
               </button>
             </h3>
-            <span className="company">
-              <img width="32" height="32" src={job.logo} alt="" />
-              {job.company}
-            </span>
-            <Badges stack={job.stack} />
-          </article>
-        ))}
+            {job && <span className="company">
+              <img width="32" height="32" src={item.logo} alt="" />
+              {item.company}
+            </span>}
+            <p>{job ? item.description.split('. ')[0] + '.' : item.problem}</p>
+            <Badges stack={item.stack} />
+          </div>
+        </div>
+        <div className="face reverse" inert={!open}>
+          <div className="row">
+            <h3>{title}</h3>
+            <button aria-label="Back to front" onClick={close}>
+              <RotateCcw size={20} />
+            </button>
+          </div>
+          <div className="details" ref={back} tabIndex={0} role="region" aria-label={title}>
+            <b>{item.date ?? item.category}</b>
+            {job ? <RoleDetail job={item} /> : <Detail project={item} />}
+          </div>
+        </div>
       </div>
-      {selected && <RoleDetail job={selected} close={() => select(null)} />}
-    </section>
+    </motion.article>
   )
 }
 
-export default function Work() {
+export default function Work({ roles }) {
   const [selected, select] = useState(null)
   return (
-    <section className="wrap block" id="work">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <b>Projects</b>
-        <h2><AnimatedText text="Selected work" /></h2>
-      </motion.div>
-      <div className="grid">
-        {projects.map((p, i) => (
-          <motion.article
-            key={p.title}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.32, delay: (i % 2) * 0.05 }}
-          >
-            <Preview project={p} />
-            <div className="copy">
-              <b>{p.category}</b>
-              <h3>
-                <button onClick={() => select(p)} aria-haspopup="dialog">
-                  {p.title}
-                  <ArrowUpRight />
-                </button>
-              </h3>
-              <p>{p.problem}</p>
-              <Badges stack={p.stack} />
-            </div>
-          </motion.article>
-        ))}
-      </div>
-      {selected && <Detail project={selected} close={() => select(null)} />}
-    </section>
+    <>
+      {[
+        ['experience', 'Experience', 'Where I’ve worked', roles],
+        ['work', 'Projects', 'Selected work', projects],
+      ].map(([id, label, title, items]) => (
+        <section className="wrap block" id={id} key={id}>
+          <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <b>{label}</b>
+            <h2><AnimatedText text={title} /></h2>
+          </motion.div>
+          <div className="grid">
+            {items.map((item, i) => (
+              <Card key={item.title ?? item.company + item.date} item={item} index={i}
+                open={selected === item} select={select} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
   )
 }
